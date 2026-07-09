@@ -28,7 +28,9 @@ class FilterChipsRow extends StatelessWidget {
             onTap: () => onSelected(chips[i]),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              height: 36,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 gradient: sel ? AppColors.primaryGradient : null,
                 color: sel ? null : AppColors.surface,
@@ -43,6 +45,7 @@ class FilterChipsRow extends StatelessWidget {
                   color: sel ? Colors.white : AppColors.textMuted,
                   fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
                   fontSize: 12,
+                  height: 1.0,
                 )),
             ),
           );

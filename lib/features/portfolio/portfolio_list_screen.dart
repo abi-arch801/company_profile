@@ -55,22 +55,32 @@ class _PortfolioListScreenState extends State<PortfolioListScreen> {
   }
 
   SliverAppBar _appBar() {
+  final hasBackButton = Navigator.canPop(context);
+
   return SliverAppBar(
     expandedHeight: 190,
     pinned: true,
+    centerTitle: false,
     backgroundColor: AppColors.primary,
     foregroundColor: Colors.white,
     flexibleSpace: LayoutBuilder(
       builder: (context, constraints) {
-        final top = MediaQuery.of(context).padding.top;
-        final collapsedHeight = kToolbarHeight + top;
-        final expandedHeight = 190 + top;
+        final double leftPadding;
+        if (hasBackButton) {
+          final top = MediaQuery.of(context).padding.top;
+          final collapsedHeight = kToolbarHeight + top;
+          final expandedHeight = 190 + top;
 
-        final t = ((constraints.maxHeight - collapsedHeight) /
-                (expandedHeight - collapsedHeight))
-            .clamp(0.0, 1.0);
+          final t = ((constraints.maxHeight - collapsedHeight) /
+                  (expandedHeight - collapsedHeight))
+              .clamp(0.0, 1.0);
 
-        final leftPadding = 56 - (40 * t);
+          // t = 1 saat expanded (title di kiri), t = 0 saat collapsed
+          // (title bergeser ke kanan supaya tidak bertumpukan dengan tombol back).
+          leftPadding = 16 + (40 * (1 - t));
+        } else {
+          leftPadding = 16;
+        }
 
         return FlexibleSpaceBar(
           titlePadding: EdgeInsets.fromLTRB(leftPadding, 0, 16, 14),
@@ -82,46 +92,12 @@ class _PortfolioListScreenState extends State<PortfolioListScreen> {
               fontSize: 17,
             ),
           ),
-          background: Container(
-            decoration: const BoxDecoration(gradient: AppColors.heroGradient),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 56, 20, 60),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  const Text(
-                    'Proyek yang telah kami selesaikan',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      _badge('500+', 'Proyek'),
-                      const SizedBox(width: 10),
-                      _badge('34', 'Provinsi'),
-                      const SizedBox(width: 10),
-                      _badge('13+', 'Tahun'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
+          background: const _PortfolioHeaderBackground(),
         );
       },
     ),
   );
 }
-
-  Widget _badge(String v, String l) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white.withValues(alpha: 0.25))),
-    child: Column(children: [
-      Text(v, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15)),
-      Text(l, style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 10)),
-    ]),
-  );
 }
 
 class _PortfolioCard extends StatelessWidget {
@@ -198,4 +174,47 @@ class _PortfolioCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PortfolioHeaderBackground extends StatelessWidget {
+  const _PortfolioHeaderBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 56, 20, 60),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            const Text(
+              'Proyek yang telah kami selesaikan',
+              style: TextStyle(color: Colors.white70, fontSize: 12),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _badge('500+', 'Proyek'),
+                const SizedBox(width: 10),
+                _badge('34', 'Provinsi'),
+                const SizedBox(width: 10),
+                _badge('13+', 'Tahun'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _badge(String v, String l) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white.withValues(alpha: 0.25))),
+    child: Column(children: [
+      Text(v, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15)),
+      Text(l, style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 10)),
+    ]),
+  );
 }

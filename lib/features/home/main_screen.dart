@@ -60,26 +60,45 @@ class _NavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const _NavBar({required this.items, required this.currentIndex, required this.onTap});
+  const _NavBar(
+      {required this.items,
+      required this.currentIndex,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.12), blurRadius: 24, offset: const Offset(0, -6))],
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius:
+            const BorderRadius.vertical(top: Radius.circular(24)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.10),
+            blurRadius: 28,
+            spreadRadius: 0,
+            offset: const Offset(0, -6),
+          ),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(items.length, (i) => _NavBtn(
-              item: items[i],
-              isSelected: i == currentIndex,
-              onTap: () => onTap(i),
-            )),
+            children: List.generate(
+              items.length,
+              (i) => _NavBtn(
+                item: items[i],
+                isSelected: i == currentIndex,
+                onTap: () => onTap(i),
+              ),
+            ),
           ),
         ),
       ),
@@ -91,7 +110,8 @@ class _NavBtn extends StatelessWidget {
   final _NavItem item;
   final bool isSelected;
   final VoidCallback onTap;
-  const _NavBtn({required this.item, required this.isSelected, required this.onTap});
+  const _NavBtn(
+      {required this.item, required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -101,24 +121,42 @@ class _NavBtn extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOutCubic,
-        padding: EdgeInsets.symmetric(horizontal: isSelected ? 16 : 12, vertical: 8),
+        padding: EdgeInsets.symmetric(
+            horizontal: isSelected ? 18 : 14, vertical: 9),
         decoration: BoxDecoration(
           gradient: isSelected ? AppColors.primaryGradient : null,
           borderRadius: BorderRadius.circular(16),
           boxShadow: isSelected
-              ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 4))]
+              ? [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.28),
+                    blurRadius: 14,
+                    spreadRadius: 0,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
               : [],
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
-            child: Icon(isSelected ? item.activeIcon : item.icon,
-              key: ValueKey(isSelected), size: 22,
-              color: isSelected ? Colors.white : AppColors.textMuted),
+            child: Icon(
+              isSelected ? item.activeIcon : item.icon,
+              key: ValueKey(isSelected),
+              size: 22,
+              color: isSelected ? Colors.white : AppColors.textMuted,
+            ),
           ),
           if (isSelected) ...[
             const SizedBox(width: 6),
-            Text(item.label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12)),
+            Text(
+              item.label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+              ),
+            ),
           ],
         ]),
       ),

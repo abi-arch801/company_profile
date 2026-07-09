@@ -63,22 +63,32 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 
   SliverAppBar _appBar() {
+  final hasBackButton = Navigator.canPop(context);
+
   return SliverAppBar(
     expandedHeight: 145,
     pinned: true,
+    centerTitle: false,
     backgroundColor: AppColors.primary,
     foregroundColor: Colors.white,
     flexibleSpace: LayoutBuilder(
       builder: (context, constraints) {
-        final top = MediaQuery.of(context).padding.top;
-        final collapsedHeight = kToolbarHeight + top;
-        final expandedHeight = 145 + top;
+        final double leftPadding;
+        if (hasBackButton) {
+          final top = MediaQuery.of(context).padding.top;
+          final collapsedHeight = kToolbarHeight + top;
+          final expandedHeight = 145 + top;
 
-        final t = ((constraints.maxHeight - collapsedHeight) /
-                (expandedHeight - collapsedHeight))
-            .clamp(0.0, 1.0);
+          final t = ((constraints.maxHeight - collapsedHeight) /
+                  (expandedHeight - collapsedHeight))
+              .clamp(0.0, 1.0);
 
-        final leftPadding = 56 - (40 * t);
+          // t = 1 saat expanded (title di kiri), t = 0 saat collapsed
+          // (title bergeser ke kanan supaya tidak bertumpukan dengan tombol back).
+          leftPadding = 16 + (40 * (1 - t));
+        } else {
+          leftPadding = 16;
+        }
 
         return FlexibleSpaceBar(
           titlePadding: EdgeInsets.fromLTRB(leftPadding, 0, 16, 14),
@@ -90,42 +100,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
               fontSize: 17,
             ),
           ),
-          background: Container(
-            decoration: const BoxDecoration(gradient: AppColors.heroGradient),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 56, 20, 52),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Pilih solusi IPAL\nyang tepat untuk Anda',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.75),
-                        fontSize: 12,
-                        height: 1.5,
-                      ),
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      '${dummyProducts.length} Produk',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          background: const _ProductHeaderBackground(),
         );
       },
     ),
@@ -223,4 +198,48 @@ class _ProductCard extends StatelessWidget {
       Flexible(child: Text(text, overflow: TextOverflow.ellipsis, style: TextStyle(color: color, fontSize: 10.5, fontWeight: FontWeight.w700))),
     ]),
   );
+}
+
+class _ProductHeaderBackground extends StatelessWidget {
+  const _ProductHeaderBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 56, 20, 52),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Text(
+                'Pilih solusi IPAL\nyang tepat untuk Anda',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.75),
+                  fontSize: 12,
+                  height: 1.5,
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                '${dummyProducts.length} Produk',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

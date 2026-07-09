@@ -18,7 +18,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
           child: Column(
@@ -26,7 +26,8 @@ class SectionHeader extends StatelessWidget {
             children: [
               Row(children: [
                 Container(
-                  width: 4, height: 22,
+                  width: 4,
+                  height: 22,
                   decoration: BoxDecoration(
                     gradient: AppColors.primaryGradient,
                     borderRadius: BorderRadius.circular(2),
@@ -34,34 +35,64 @@ class SectionHeader extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(title, style: const TextStyle(
-                    fontSize: 20, fontWeight: FontWeight.w800,
-                    color: AppColors.textDark, letterSpacing: -0.3)),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textDark,
+                      letterSpacing: -0.4,
+                      height: 1.2,
+                    ),
+                  ),
                 ),
               ]),
               if (subtitle != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 5, left: 14),
-                  child: Text(subtitle!, style: const TextStyle(
-                      fontSize: 13, color: AppColors.textMuted)),
+                  padding: const EdgeInsets.only(top: 0, left: 14),
+                  child: Text(
+                    subtitle!,
+                    strutStyle: const StrutStyle(
+                      fontSize: 13,
+                      height: 1.0,
+                      forceStrutHeight: true,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textMuted,
+                      fontWeight: FontWeight.w400,
+                      height: 1.0,
+                    ),
+                  ),
                 ),
             ],
           ),
         ),
-        if (actionLabel != null)
+        if (actionLabel != null) ...[
+          const SizedBox(width: 12),
           GestureDetector(
             onTap: onAction,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.primarySurface,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(actionLabel!,
-                style: const TextStyle(color: AppColors.primary,
-                    fontWeight: FontWeight.w700, fontSize: 12)),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Lihat Semua',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+                SizedBox(width: 2),
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: AppColors.primary,
+                  size: 12,
+                ),
+              ],
             ),
           ),
+        ],
       ],
     );
   }
@@ -72,7 +103,8 @@ class PageHeader extends StatelessWidget {
   final String? subtitle;
   final List<Widget>? trailing;
 
-  const PageHeader({super.key, required this.title, this.subtitle, this.trailing});
+  const PageHeader(
+      {super.key, required this.title, this.subtitle, this.trailing});
 
   @override
   Widget build(BuildContext context) {
@@ -83,15 +115,25 @@ class PageHeader extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Row(children: [
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: const TextStyle(
-                  color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
-              if (subtitle != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(subtitle!, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 13)),
-                ),
-            ])),
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Text(title,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.3)),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(subtitle!,
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.7),
+                              fontSize: 13)),
+                    ),
+                ])),
             if (trailing != null) ...trailing!,
           ]),
         ),

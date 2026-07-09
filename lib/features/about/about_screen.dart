@@ -60,7 +60,7 @@ class AboutScreen extends StatelessWidget {
         final leftPadding = 56 - (40 * t);
 
         return FlexibleSpaceBar(
-          titlePadding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+          titlePadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           title: const Text(
             'Tentang Kami',
             style: TextStyle(

@@ -3,69 +3,86 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF1565C0);
-  static const Color primaryDark = Color(0xFF0D47A1);
-  static const Color primaryLight = Color(0xFF1976D2);
-  static const Color primarySurface = Color(0xFFE3F0FD);
-  static const Color secondary = Color(0xFF0288D1);
-  static const Color accent = Color(0xFF00ACC1);
-  static const Color accentSurface = Color(0xFFE0F7FA);
-  static const Color background = Color(0xFFF4F8FD);
+  // Primary palette
+  static const Color primary = Color(0xFF0A4D68);
+  static const Color primaryDark = Color(0xFF073A50);
+  static const Color primaryLight = Color(0xFF0D6080);
+  static const Color primarySurface = Color(0xFFE6F2F7);
+
+  // Secondary
+  static const Color secondary = Color(0xFF088395);
+  static const Color secondarySurface = Color(0xFFE4F4F6);
+
+  // Accent
+  static const Color accent = Color(0xFF05BFDB);
+  static const Color accentSurface = Color(0xFFE0F9FD);
+
+  // Neutrals
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color textDark = Color(0xFF0D1B2A);
-  static const Color textBody = Color(0xFF3D5166);
-  static const Color textMuted = Color(0xFF8FA3B8);
-  static const Color divider = Color(0xFFE4EDF6);
-  static const Color success = Color(0xFF2E7D32);
-  static const Color successSurface = Color(0xFFE8F5E9);
-  static const Color warning = Color(0xFFE65100);
-  static const Color warningSurface = Color(0xFFFFF3E0);
-  static const Color error = Color(0xFFC62828);
-  static const Color errorSurface = Color(0xFFFFEBEE);
+  static const Color background = Color(0xFFF6F8FA);
+  static const Color textDark = Color(0xFF0F172A);
+  static const Color textBody = Color(0xFF334155);
+  static const Color textMuted = Color(0xFF64748B);
+  static const Color divider = Color(0xFFE2E8F0);
+
+  // Semantic
+  static const Color success = Color(0xFF16A34A);
+  static const Color successSurface = Color(0xFFDCFCE7);
+  static const Color warning = Color(0xFFD97706);
+  static const Color warningSurface = Color(0xFFFEF3C7);
+  static const Color error = Color(0xFFDC2626);
+  static const Color errorSurface = Color(0xFFFEE2E2);
+
+  // Brand extras
   static const Color whatsapp = Color(0xFF25D366);
   static const Color whatsappDark = Color(0xFF128C7E);
-  static const Color purple = Color(0xFF6A1B9A);
-  static const Color purpleSurface = Color(0xFFF3E5F5);
+  static const Color purple = Color(0xFF7C3AED);
+  static const Color purpleSurface = Color(0xFFEDE9FE);
 
+  // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF1565C0), Color(0xFF0288D1)],
+    colors: [Color(0xFF0A4D68), Color(0xFF088395)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF0D2137), Color(0xFF1565C0), Color(0xFF0288D1)],
+    colors: [Color(0xFF071E2C), Color(0xFF0A4D68), Color(0xFF088395)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
   static const LinearGradient accentGradient = LinearGradient(
-    colors: [Color(0xFF00838F), Color(0xFF00ACC1)],
+    colors: [Color(0xFF088395), Color(0xFF05BFDB)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
   static const LinearGradient successGradient = LinearGradient(
-    colors: [Color(0xFF1B5E20), Color(0xFF388E3C)],
+    colors: [Color(0xFF15803D), Color(0xFF16A34A)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
   static const LinearGradient orangeGradient = LinearGradient(
-    colors: [Color(0xFFBF360C), Color(0xFFE64A19)],
+    colors: [Color(0xFFB45309), Color(0xFFD97706)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static BoxShadow cardShadow = BoxShadow(
-    color: const Color(0xFF1565C0).withValues(alpha: 0.10),
-    blurRadius: 20,
-    offset: const Offset(0, 6),
-  );
-  static BoxShadow softShadow = BoxShadow(
-    color: Colors.black.withValues(alpha: 0.06),
-    blurRadius: 12,
-    offset: const Offset(0, 4),
-  );
-  static BoxShadow elevatedShadow = BoxShadow(
-    color: const Color(0xFF1565C0).withValues(alpha: 0.22),
-    blurRadius: 24,
-    offset: const Offset(0, 8),
-  );
+  // Shadows
+  static BoxShadow get cardShadow => BoxShadow(
+        color: const Color(0xFF0A4D68).withValues(alpha: 0.10),
+        blurRadius: 30,
+        spreadRadius: 0,
+        offset: const Offset(0, 12),
+      );
+  static BoxShadow get softShadow => BoxShadow(
+        color: Colors.black.withValues(alpha: 0.06),
+        blurRadius: 30,
+        spreadRadius: 0,
+        offset: const Offset(0, 12),
+      );
+  static BoxShadow get elevatedShadow => BoxShadow(
+        color: const Color(0xFF0A4D68).withValues(alpha: 0.22),
+        blurRadius: 30,
+        spreadRadius: 0,
+        offset: const Offset(0, 12),
+      );
 }
